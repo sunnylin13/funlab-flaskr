@@ -55,19 +55,20 @@ ALLOWED_SUFFIXES = frozenset({
     '.png', '.jpg', '.jpeg', '.gif', '.svg',
 })
 
-# text/* 呈現（inline 檢視語意，非下載）
+# text/* 呈現（inline 檢視語意，非下載）。值不带 charset——
+# send_file/Flask 會依 mimetype 自動附加（帶了會雙重 charset，:5111 實測抓出）。
 _TEXT_MIMES = {
-    '.html': 'text/html; charset=utf-8',
-    '.htm': 'text/html; charset=utf-8',
-    '.md': 'text/plain; charset=utf-8',
-    '.txt': 'text/plain; charset=utf-8',
-    '.log': 'text/plain; charset=utf-8',
-    '.json': 'text/plain; charset=utf-8',
-    '.csv': 'text/plain; charset=utf-8',
-    '.tsv': 'text/plain; charset=utf-8',
-    '.xml': 'text/plain; charset=utf-8',
-    '.yaml': 'text/plain; charset=utf-8',
-    '.yml': 'text/plain; charset=utf-8',
+    '.html': 'text/html',
+    '.htm': 'text/html',
+    '.md': 'text/plain',
+    '.txt': 'text/plain',
+    '.log': 'text/plain',
+    '.json': 'text/plain',
+    '.csv': 'text/plain',
+    '.tsv': 'text/plain',
+    '.xml': 'text/plain',
+    '.yaml': 'text/plain',
+    '.yml': 'text/plain',
 }
 
 # 列舉頁安全上限（防巨型 artifacts 目錄拖垮請求）

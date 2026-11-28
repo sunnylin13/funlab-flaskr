@@ -115,6 +115,8 @@ class TestViewerHttp:
         r = c.get('/reports/qa/sample.html')
         assert r.status_code == 200
         assert b'QA-SAMPLE' in r.data
+        # :5111 實測缺陷釘選：mimetype 不得雙重 charset
+        assert r.headers['Content-Type'] == 'text/html; charset=utf-8'
 
     def test_nested_file_served(self, monkeypatch, roots):
         c = _viewer_app(monkeypatch, roots)
