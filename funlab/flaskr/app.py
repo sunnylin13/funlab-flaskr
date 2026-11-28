@@ -70,6 +70,9 @@ class FunlabFlask(_FlaskBase):
         # ✅ 註冊內建的 PluginManagerView
         self._register_plugin_manager_view()
 
+        # t_45eda27c 門戶收攏：靜態報告唯讀 viewer（/reports，登入限）＋選單条目
+        self._register_reports_viewer()
+
         # R10（kanban t_e56e99f5）：全部 plugin 註冊完成 → 明確廣播一次全域
         # hook ``plugins_registration_complete``（context 由 HookManager 自動
         # 帶 app）。消費端（SchedService／QuoteService）監聽此 hook 取代過去
@@ -208,6 +211,20 @@ class FunlabFlask(_FlaskBase):
             f"Notification provider set: {provider.__class__.__name__} "
             f"(realtime={provider.supports_realtime})"
         )
+
+    def _register_reports_viewer(self) -> None:
+        """t_45eda27c：靜態報告唯讀 viewer（/reports，登入限）＋門戶選單条目。
+
+        紅欄＝零任意路徑讀取（白名單／containment／副檔守衛），防線與
+        披露見 funlab/flaskr/reports_viewer.py 模組檔頭；釘選測
+        tests/test_t45eda27c_reports_viewer.py。
+        """
+        from .reports_viewer import create_reports_viewer_blueprint
+        self.register_blueprint(create_reports_viewer_blueprint())
+        self.append_mainmenu(MenuItem(title='Reports',
+                                      icon='ti ti-report-analytics',
+                                      href='/reports/',
+                                      required_policy=is_authenticated_user))
 
     def _register_plugin_manager_view(self):
         """註冊內建的擴充功能管理視圖"""
