@@ -199,6 +199,8 @@ def test_full_app_menu_has_reports_entry(viewer_full_app):
     html = viewer_full_app._mainmenu.html(layout='horizontal', user=_U())
     assert '/reports/' in html
     assert 'Reports' in html
+    # :5111 實測缺陷釘選：icon 必須是既有慣例的 inline <svg>（否則渲染成壞 <img>）
+    assert 'ti ti-report-analytics' not in html
 
 
 def test_full_app_anonymous_reports_redirected(viewer_full_app):
